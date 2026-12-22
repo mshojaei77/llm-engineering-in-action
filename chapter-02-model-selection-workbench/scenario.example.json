@@ -1,0 +1,13 @@
+{
+  "use_case": "Customer-support assistant for a small SaaS help center",
+  "monthly_requests": 20000,
+  "avg_input_tokens": 1800,
+  "avg_output_tokens": 350,
+  "retry_rate": 0.08,
+  "cache_hit_rate": 0.15,
+  "cache_discount": 0.5,
+  "max_latency_seconds": 4.0,
+  "required_context_tokens": 32000,
+  "privacy_requirement": "pii_allowed_only_with_enterprise_controls",
+  "gpu_operations_experience": false
+}

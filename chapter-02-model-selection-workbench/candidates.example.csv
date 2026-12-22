@@ -1,0 +1,5 @@
+name,provider,access_mode,model_family,quality_score,ttft_seconds,output_tokens_per_second,input_price_per_million,output_price_per_million,context_window_tokens,privacy_level,operational_burden,migration_difficulty,notes
+Model A,Provider X,managed_api,frontier_chat,8.8,1.2,80,3.00,12.00,128000,enterprise_controls,low,medium,Strong general quality with enterprise data controls
+Model B,Provider Y,managed_api,fast_small,7.4,0.6,140,0.40,1.20,64000,basic_controls,low,low,Lower cost and latency but weaker on hard synthesis
+Model C,Hosted Open,hosted_open_weight,open_weight_chat,7.9,1.5,55,0.90,2.80,128000,basic_controls,medium,medium,Open-weight flexibility without self-hosting GPUs
+Model D,Self Hosted,self_hosted,open_weight_chat,8.0,0.9,70,0.00,0.00,128000,on_prem,high,high,Requires internal GPU operations and monitoring
