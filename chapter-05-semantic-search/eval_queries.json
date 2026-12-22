@@ -1,0 +1,42 @@
+[
+  {
+    "query": "Can I get my money back after buying?",
+    "relevant_sources": ["refund_policy.md"]
+  },
+  {
+    "query": "How big can an uploaded file be?",
+    "relevant_sources": ["upload_help.md"]
+  },
+  {
+    "query": "I forgot my login credentials.",
+    "relevant_sources": ["account_security.md"]
+  },
+  {
+    "query": "Do enterprise refunds need approval?",
+    "relevant_sources": ["enterprise_billing.md", "refund_policy.md"]
+  },
+  {
+    "query": "Where do I create API keys?",
+    "relevant_sources": ["integrations.md"]
+  },
+  {
+    "query": "How long do security codes last?",
+    "relevant_sources": ["account_security.md"]
+  },
+  {
+    "query": "What formats can I upload?",
+    "relevant_sources": ["upload_help.md"]
+  },
+  {
+    "query": "How long do webhook retries continue?",
+    "relevant_sources": ["integrations.md"]
+  },
+  {
+    "query": "When is an invoice due?",
+    "relevant_sources": ["enterprise_billing.md"]
+  },
+  {
+    "query": "Can support staff tell me my password?",
+    "relevant_sources": ["account_security.md"]
+  }
+]

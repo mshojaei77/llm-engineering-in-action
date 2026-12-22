@@ -1,0 +1,42 @@
+[
+  {
+    "question": "Can employees work remotely from another country?",
+    "expected_source": "remote-policy.md",
+    "answerable": true
+  },
+  {
+    "question": "What meals are reimbursed during business travel?",
+    "expected_source": "travel-policy.md",
+    "answerable": true
+  },
+  {
+    "question": "How much is the annual education budget?",
+    "expected_source": "benefits-faq.md",
+    "answerable": true
+  },
+  {
+    "question": "When do full-time employees become eligible for health insurance?",
+    "expected_source": "benefits-faq.md",
+    "answerable": true
+  },
+  {
+    "question": "Are alcohol expenses reimbursable during travel?",
+    "expected_source": "travel-policy.md",
+    "answerable": true
+  },
+  {
+    "question": "What is the CEO's favorite movie?",
+    "expected_source": null,
+    "answerable": false
+  },
+  {
+    "question": "What is the company stock price target for next quarter?",
+    "expected_source": null,
+    "answerable": false
+  },
+  {
+    "question": "Which office has the best parking spaces?",
+    "expected_source": null,
+    "answerable": false
+  }
+]
