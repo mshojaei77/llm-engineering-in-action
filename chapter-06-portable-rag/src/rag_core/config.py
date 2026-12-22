@@ -12,7 +12,7 @@ class Settings:
     llm_base_url: str = "https://openrouter.ai/api/v1"
     llm_api_key: str = ""
     llm_model: str = "replace_me"
-    llm_temperature: float = 0.0
+    llm_temperature: float | None = None
     llm_max_tokens: int = 700
     embedding_provider: str = "sentence_transformers"
     embedding_model: str = "BAAI/bge-small-en-v1.5"
@@ -34,7 +34,7 @@ def load_settings() -> Settings:
         llm_base_url=os.getenv("LLM_BASE_URL", "https://openrouter.ai/api/v1"),
         llm_api_key=os.getenv("LLM_API_KEY", ""),
         llm_model=os.getenv("LLM_MODEL", "replace_me"),
-        llm_temperature=float(os.getenv("LLM_TEMPERATURE", "0")),
+        llm_temperature=float(os.environ["LLM_TEMPERATURE"]) if os.getenv("LLM_TEMPERATURE") else None,
         llm_max_tokens=int(os.getenv("LLM_MAX_TOKENS", "700")),
         embedding_provider=os.getenv("EMBEDDING_PROVIDER", "sentence_transformers"),
         embedding_model=os.getenv("EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5"),
