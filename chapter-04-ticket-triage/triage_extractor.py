@@ -151,7 +151,7 @@ def call_native_mode(
     model: str,
     system_prompt: str,
     user_prompt: str,
-    temperature: float,
+    temperature: float | None,
 ) -> AttemptResult:
     response = client.responses.parse(
         model=model,
@@ -160,7 +160,7 @@ def call_native_mode(
             {"role": "user", "content": user_prompt},
         ],
         text_format=TicketTriage,
-        temperature=temperature,
+        **({"temperature": temperature} if temperature is not None else {}),
     )
 
     usage = extract_usage(response)
@@ -186,7 +186,7 @@ def call_json_prompt_mode(
     model: str,
     system_prompt: str,
     user_prompt: str,
-    temperature: float,
+    temperature: float | None,
 ) -> AttemptResult:
     response = client.responses.create(
         model=model,
@@ -197,7 +197,7 @@ def call_json_prompt_mode(
             },
             {"role": "user", "content": user_prompt},
         ],
-        temperature=temperature,
+        **({"temperature": temperature} if temperature is not None else {}),
     )
 
     usage = extract_usage(response)
@@ -217,7 +217,7 @@ def run_attempt(
     model: str,
     system_prompt: str,
     user_prompt: str,
-    temperature: float,
+    temperature: float | None,
 ) -> AttemptResult:
     if mode == "native":
         return call_native_mode(client, model, system_prompt, user_prompt, temperature)
@@ -262,7 +262,7 @@ def main() -> None:
 
     base_url = os.getenv("OPENAI_BASE_URL") or None
     model = os.getenv("OPENAI_MODEL", "gpt-5.4-nano")
-    temperature = float(os.getenv("OPENAI_TEMPERATURE", "0"))
+    temperature = float(os.environ["OPENAI_TEMPERATURE"]) if os.getenv("OPENAI_TEMPERATURE") else None
     timeout_seconds = float(os.getenv("OPENAI_TIMEOUT_SECONDS", "30"))
     mode = os.getenv("TRIAGE_MODE", "native")
     max_retries = int(os.getenv("MAX_RETRIES", "1"))

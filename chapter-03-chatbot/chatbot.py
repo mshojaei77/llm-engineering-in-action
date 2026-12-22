@@ -10,7 +10,7 @@ load_dotenv()
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 OPENAI_BASE_URL = os.getenv("OPENAI_BASE_URL", "https://openrouter.ai/api/v1")
 MODEL = os.getenv("OPENAI_MODEL", "openai/gpt-5-nano")
-TEMPERATURE = float(os.getenv("OPENAI_TEMPERATURE", "0.7"))
+TEMPERATURE = float(os.environ["OPENAI_TEMPERATURE"]) if os.getenv("OPENAI_TEMPERATURE") else None
 MAX_OUTPUT_TOKENS = int(os.getenv("OPENAI_MAX_OUTPUT_TOKENS", "1000"))
 MAX_HISTORY_MESSAGES = int(os.getenv("OPENAI_MAX_HISTORY_MESSAGES", "12"))
 INPUT_PRICE_PER_MILLION = float(os.getenv("INPUT_PRICE_PER_MILLION", "0.15"))
@@ -49,13 +49,13 @@ def estimate_cost(
 def stream_reply(
     messages: list[dict[str, str]],
     model: str,
-    temperature: float,
+    temperature: float | None,
     max_output_tokens: int,
 ) -> tuple[str, int, int]:
     stream = client.chat.completions.create(
         model=model,
         messages=messages,
-        temperature=temperature,
+        **({"temperature": temperature} if temperature is not None else {}),
         max_tokens=max_output_tokens,
         stream=True,
         stream_options={"include_usage": True},
